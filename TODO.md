@@ -1,20 +1,17 @@
 # TODO — burp2har
 
-`src/burp2har/` package (`core.py` + `cli.py`) on the shared pentest-tools
-baseline, Python 3.11+.
+`src/burp2har/` package (`core.py` + `cli.py`) on the shared pentest-tools baseline, Python 3.11+.
 
 ## Missing Features
 
-- **Burp human-readable timestamp support:** `_parse_burp_time` only handles epoch integers. Burp also emits strings like `"Mon Nov 06 15:30:12 CST 2023"`. Add a `datetime.strptime` fallback with the Burp date format.
+- **Golden test from a real Burp export:** `tests/fixtures/burp_export.xml` is synthetic, written to match Burp's export layout. Replace or complement it with a sanitized export from a current Burp release to confirm the `<time>` format, the HTTP/2 representation, and whether chunked bodies are stored as transferred.
 
-- **HTTP/2 pseudo-header support:** Burp can export HTTP/2 frames with `:method`, `:path`, `:authority`, `:scheme` pseudo-headers. `_parse_request` currently treats them as regular headers and the URL/method extraction fails silently.
+- **HTTP/2 pseudo-header support:** messages in the HTTP/1-style form (`GET / HTTP/2`) convert correctly. If Burp can export raw pseudo-headers (`:method`, `:path`, `:authority`, `:scheme`), `_parse_request` does not handle them. Confirm against a real export before implementing.
 
-- **Filtering options:** Add CLI flags:
-  - `--status 200,301,404` — include only matching status codes
-  - `--url-filter REGEX` — include only matching URLs
-  - `--no-binary` — skip entries where request or response body is binary
+- **Request body decoding:** de-chunking and `Content-Encoding` handling apply to responses only.
 
-- **Streaming / large file support:** `ET.parse()` loads the entire XML into memory. Large Burp exports (>500 MB) will OOM. Use `ET.iterparse()` with incremental flushing to the output file.
+- **`Set-Cookie` `Max-Age`:** not converted to `expires` (it needs the entry time as a reference).
 
-- **`--stdin` / `-` input:** Accept `-` as `input_xml` to read from stdin for pipeline use.
+- **stdout output:** accept `-o -` and move the status line to stderr in that mode.
 
+- **Status ranges in `--status`:** accept `2xx` / `400-499`.

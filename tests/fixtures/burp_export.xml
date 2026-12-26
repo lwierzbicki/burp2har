@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<!DOCTYPE items [
+<!ELEMENT items (item*)>
+<!ATTLIST items burpVersion CDATA "">
+<!ATTLIST items exportTime CDATA "">
+<!ELEMENT item (time, url, host, port, protocol, method, path, extension, request, status, responselength, mimetype, response, comment)>
+<!ELEMENT time (#PCDATA)>
+<!ELEMENT url (#PCDATA)>
+<!ELEMENT host (#PCDATA)>
+<!ATTLIST host ip CDATA "">
+<!ELEMENT port (#PCDATA)>
+<!ELEMENT protocol (#PCDATA)>
+<!ELEMENT method (#PCDATA)>
+<!ELEMENT path (#PCDATA)>
+<!ELEMENT extension (#PCDATA)>
+<!ELEMENT request (#PCDATA)>
+<!ATTLIST request base64 (true|false) "false">
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT responselength (#PCDATA)>
+<!ELEMENT mimetype (#PCDATA)>
+<!ELEMENT response (#PCDATA)>
+<!ATTLIST response base64 (true|false) "false">
+<!ELEMENT comment (#PCDATA)>
+]>
+<items burpVersion="2024.1.1.4" exportTime="Tue Mar 05 10:16:02 CET 2024">
+  <item>
+    <time>Tue Mar 05 10:15:20 CET 2024</time>
+    <url><![CDATA[https://shop.example.test/api/items?page=2&q=]]></url>
+    <host ip="192.0.2.10">shop.example.test</host>
+    <port>443</port>
+    <protocol>https</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/api/items?page=2&q=]]></path>
+    <extension>null</extension>
+    <request base64="true"><![CDATA[R0VUIC9hcGkvaXRlbXM/cGFnZT0yJnE9IEhUVFAvMS4xDQpIb3N0OiBzaG9wLmV4YW1wbGUudGVzdA0KQWNjZXB0OiBhcHBsaWNhdGlvbi9qc29uDQpDb29raWU6IHNpZD1hYmMxMjM7IHByZWZzPXsidGhlbWUiOiJkYXJrIn07IHE9InF1b3RlZCINCg0K]]></request>
+    <status>200</status>
+    <responselength>295</responselength>
+    <mimetype>JSON</mimetype>
+    <response base64="true"><![CDATA[SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgNCkNvbnRlbnQtRW5jb2Rpbmc6IGd6aXANClRyYW5zZmVyLUVuY29kaW5nOiBjaHVua2VkDQpTZXQtQ29va2llOiBzaWQ9ZGVmNDU2OyBQYXRoPS87IEV4cGlyZXM9V2VkLCAwNSBNYXIgMjAyNSAwOToxNToyMCBHTVQ7IEh0dHBPbmx5OyBTZWN1cmU7IFNhbWVTaXRlPUxheA0KDQoxYw0KH4sIAAAAAAAC/6tWyixJzS1Wsoo21DHSMY7VUQ0KMWQNCspLzE1VslKqSjy65/Dmo01H2pVqAQTOW+AlAAAADQowDQoNCg==]]></response>
+    <comment></comment>
+  </item>
+  <item>
+    <time>Tue Mar 05 10:15:24 CET 2024</time>
+    <url><![CDATA[https://shop.example.test/login]]></url>
+    <host ip="192.0.2.10">shop.example.test</host>
+    <port>443</port>
+    <protocol>https</protocol>
+    <method><![CDATA[POST]]></method>
+    <path><![CDATA[/login]]></path>
+    <extension>null</extension>
+    <request base64="true"><![CDATA[UE9TVCAvbG9naW4gSFRUUC8xLjENCkhvc3Q6IGF0dGFja2VyLmV4YW1wbGUudGVzdA0KQ29udGVudC1UeXBlOiBhcHBsaWNhdGlvbi94LXd3dy1mb3JtLXVybGVuY29kZWQNCkNvbnRlbnQtTGVuZ3RoOiAyNw0KDQp1c2VyPWFsaWNlJnBhc3N3b3JkPWh1bnRlcjI=]]></request>
+    <status>302</status>
+    <responselength>61</responselength>
+    <mimetype></mimetype>
+    <response base64="true"><![CDATA[SFRUUC8xLjEgMzAyIEZvdW5kDQpMb2NhdGlvbjogL2FjY291bnQNCkNvbnRlbnQtTGVuZ3RoOiAwDQoNCg==]]></response>
+    <comment>host header injection</comment>
+  </item>
+  <item>
+    <time>Tue Mar 05 10:15:31 CET 2024</time>
+    <url><![CDATA[https://cdn.example.test/pixel.png]]></url>
+    <host ip="192.0.2.20">cdn.example.test</host>
+    <port>443</port>
+    <protocol>https</protocol>
+    <method><![CDATA[GET]]></method>
+    <path><![CDATA[/pixel.png]]></path>
+    <extension>null</extension>
+    <request base64="true"><![CDATA[R0VUIC9waXhlbC5wbmcgSFRUUC8yDQpIb3N0OiBjZG4uZXhhbXBsZS50ZXN0DQoNCg==]]></request>
+    <status>200</status>
+    <responselength>95</responselength>
+    <mimetype>PNG</mimetype>
+    <response base64="true"><![CDATA[SFRUUC8yIDIwMCBPSw0KQ29udGVudC1UeXBlOiBpbWFnZS9wbmcNCkNvbnRlbnQtTGVuZ3RoOiAzMw0KDQqJUE5HDQoaCgAAAA1JSERSAAAAAQAAAAEIBgAAAB8VxIk=]]></response>
+    <comment></comment>
+  </item>
+</items>
