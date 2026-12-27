@@ -15,3 +15,7 @@
 - **stdout output:** accept `-o -` and move the status line to stderr in that mode.
 
 - **Status ranges in `--status`:** accept `2xx` / `400-499`.
+
+- **Decompressed-size cap:** response bodies are inflated without a limit, so a decompression bomb in an export can exhaust memory. The closed PR #1 (commit `3a3ab6a`) had `--max-decompressed-size MB` with a 100 MB default.
+
+- **Options from the closed PR #1 that were not carried over:** `--no-bodies` (omit request and response bodies), `--no-pages` (no per-host page grouping), `-f/--force` (explicit overwrite), and `-q/--quiet`. Decide per option whether it is wanted before reimplementing; the old code is on `refs/pull/1/head`.
