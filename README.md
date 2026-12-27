@@ -118,6 +118,10 @@ Unit tests cover the pure parsers; integration tests exercise conversion and the
 - Entries are spooled to a temporary file next to the output, so a conversion briefly needs about twice the HAR size in free disk space
 - The HAR is written to a file; there is no stdout mode (`-o /dev/stdout` works on Unix, but the status line is printed to stdout as well)
 
+## Philosophy
+
+burp2har is an opinionated, open-source (not open-contribution) project, so external pull requests and suggested code patches or implementations are not needed or accepted (pull requests are restricted to the maintainer). What genuinely helps is opening an [Issue](https://github.com/lwierzbicki/burp2har/issues) with clear bug reports and reproduction steps, test cases, real-world diagnostics (including `burp2har --version`, the Burp Suite version, and a redacted export that reproduces the problem), or feature and design directions. Security problems go through [SECURITY.md](SECURITY.md) instead.
+
 ## Acknowledgments
 
 - The [HAR 1.2 specification](http://www.softwareishard.com/blog/har-12-spec/)

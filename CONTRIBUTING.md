@@ -1,37 +1,20 @@
 # Contributing
 
-Thanks for your interest. This tool follows a shared baseline across the
-pentest-tools family.
+burp2har is open source, not open contribution. External pull requests and suggested code patches or implementations are not needed or accepted, and pull requests are restricted to the maintainer.
 
-## Setup
+## What helps
 
-```bash
-make setup
-```
+Open an [Issue](https://github.com/lwierzbicki/burp2har/issues) with any of:
 
-## Before you open a PR
+- a clear bug report with reproduction steps;
+- a test case: the smallest redacted Burp XML export that shows the problem, and the output you expected;
+- real-world diagnostics: `burp2har --version`, the Python version, the Burp Suite version, the exact command line, and the full error or warning output;
+- a feature or design direction: what you are trying to do and why the current behavior gets in the way.
 
-All of these must be green:
+Describe the problem rather than the fix. Code attached to an issue is not merged.
 
-```bash
-make lint
-make typecheck
-make test
-```
+## Before you post
 
-## Expectations
+Never attach captured target traffic, credentials, cookies, or client data. Redact first, or rebuild the case from synthetic data.
 
-- **Tests first.** New behavior lands with tests; bug fixes land with a
-  regression test. Coverage on core logic stays ≥ 80%.
-- **`src/<pkg>/` layout.** Logic in `core.py`, CLI in `cli.py` — keep them separate.
-- **Offline tests.** Mock network, browser, LLM, and proxy I/O.
-- **No secrets.** Never commit tokens, cookies, real targets, or captured traffic.
-- **Docs in sync.** Update `README.md` and `--help` together; update
-  `CHANGELOG.md` for any user-visible change.
-- **Minimal deps.** Prefer the stdlib; justify any new dependency.
-
-## Commit / PR
-
-- Small, focused PRs. Reference an issue where one exists.
-- Keep the Python floor at 3.11 unless a change explicitly bumps it (and records
-  it in `CHANGELOG.md`).
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
