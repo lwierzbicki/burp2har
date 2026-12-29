@@ -17,7 +17,13 @@ anywhere Python runs.
 
 ## Installation
 
-As a package (puts a `burp2har` command on your PATH):
+From PyPI (puts a `burp2har` command on your PATH):
+
+```bash
+pipx install burp2har   # or: pip install burp2har
+```
+
+From a checkout:
 
 ```bash
 pip install .

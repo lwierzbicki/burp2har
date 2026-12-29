@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-29
+
+First release on PyPI.
+
 ### Fixed
 - Burp's date-string `<time>` (`Mon Nov 06 15:30:12 CET 2023`) is now parsed and converted to UTC. It previously fell back to the current time without any warning.
 - The entry URL now comes from Burp's `<url>` instead of the `Host` header, so a tampered `Host` header no longer changes the URL or the page an entry is grouped under.

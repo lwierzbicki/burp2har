@@ -31,7 +31,7 @@ from typing import IO, Any
 from urllib.parse import parse_qsl, urlparse
 from zoneinfo import ZoneInfo
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 logger = logging.getLogger("burp2har")
 
